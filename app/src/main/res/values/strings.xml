@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">Videoman TV</string>
+    <string name="url_hint">Wpisz adres URL (np. https://...)</string>
+    <string name="open_player">Otwórz w odtwarzaczu</string>
+    <string name="recent_title">Ostatnio otwierane</string>
+    <string name="cursor_hint">Pilot: strzałki = kursor | OK = klik | Menu = przełącz tryb | Back = wstecz</string>
+    <string name="blocked_popup">Zablokowano przekierowanie / reklamę</string>
+</resources>
