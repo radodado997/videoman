@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "repository": "easylist/easylist",
+  "ref": "master",
+  "sources": [
+    {
+      "name": "EasyList ad servers",
+      "path": "easylist/easylist_adservers.txt"
+    },
+    {
+      "name": "EasyList popup ad servers",
+      "path": "easylist/easylist_adservers_popup.txt"
+    },
+    {
+      "name": "EasyPrivacy general trackers",
+      "path": "easyprivacy/easyprivacy_general.txt"
+    },
+    {
+      "name": "EasyPrivacy specific trackers",
+      "path": "easyprivacy/easyprivacy_specific.txt"
+    }
+  ]
+}

@@ -21,6 +21,10 @@ build/
 # Kotlin
 .kotlin/
 
+# Python blocklist tooling
+__pycache__/
+*.py[cod]
+
 # Local configuration file (sdk path, etc)
 local.properties
 
