@@ -80,6 +80,7 @@ class PlayerActivity : AppCompatActivity() {
         statusBanner.postDelayed({ statusBanner.visibility = View.GONE }, 5000)
 
         val adBlocker = AdBlocker(this)
+        BlocklistUpdater(applicationContext, adBlocker).start()
         val cookieManager = CookieManager.getInstance()
         cookieManager.setAcceptCookie(true)
         cookieManager.setAcceptThirdPartyCookies(webView, false)

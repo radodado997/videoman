@@ -1,0 +1,43 @@
+name: Publish blocklist
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 5 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  generate-and-publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run generator and publisher tests
+        run: python -m unittest discover -s tools -p 'test_*.py' -v
+
+      - name: Generate blocklist and manifest
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: >-
+          python tools/generate_blocklist.py
+          --output build/blocklist/blocked_hosts.txt
+          --manifest build/blocklist/current.json
+
+      - name: Publish to public Supabase Storage bucket
+        env:
+          SUPABASE_URL: https://dfminzaaavbbqlbqsadq.supabase.co
+          SUPABASE_BUCKET: videoman
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: >-
+          python tools/publish_blocklist.py
+          --list build/blocklist/blocked_hosts.txt
+          --manifest build/blocklist/current.json
